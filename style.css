@@ -393,10 +393,10 @@ header.wrap{position:relative;z-index:10}
 
 .intro .kitchen{margin-top:24px}
 }
-.scene,.palette{display:block;width:100%;height:auto;border-radius:20px}
-.palette{box-shadow:0 8px 26px #1112}
-.device-view .palette{max-height:360px;width:auto;max-width:96%;justify-self:center}
-#ipad .pad{max-width:450px;justify-self:center}
+.scene,img.palette{display:block;width:100%;height:auto;border-radius:20px}
+img.palette{box-shadow:0 8px 26px #1112}
+.device-view img.palette{width:96%;max-width:590px;justify-self:center;border-radius:14px}
+#ipad .pad{max-width:670px;justify-self:center}
 #alarm img{margin-bottom:24px}
 .dawn{grid-template-columns:1fr 1.32fr}
 .dawn img{order:2;aspect-ratio:1.55;object-fit:cover}
