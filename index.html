@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GenPod - Your all-in-one media player for iPhone</title>
+<meta name="description" content="Music, internet radio, podcasts, audiobooks and video in one iPhone app. Try the GenPod click wheel.">
+<link rel="canonical" href="https://genpod.co.uk/">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="player.js"></script>
+<header class="wrap"><a class="brand" href="index.html"><img src="mark.svg" alt="" width="36">GenPod</a>
+<nav><a href="music.html">Music &amp; radio</a><a href="media.html">Books &amp; video</a><a href="design.html">Design</a><a href="features.html">All features</a></nav>
+<button class="pill" id="launch">Release info</button></header>
+<main>
+<section class="hero wrap" id="player">
+<div class="pitch">
+<div class="label"><i class="eq" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></i> GenPod for iPhone</div>
+<h1>All your media.<br>In your pocket<em>.</em></h1>
+<p>A beautiful all-in-one media player for iPhone. One click wheel for your music, live radio, audiobooks, podcasts and videos.</p>
+<div class="actions"><button class="pill" id="demo"><span class="play"></span><span id="caption">Play demo</span></button><a href="#try" id="explore">Explore menus</a></div>
+
+<div class="price">Coming soon <span>·</span> £2.99 once in the UK</div>
+</div>
+<div class="stage" id="try">
+<svg id="waves" aria-hidden="true" viewBox="0 0 900 520" preserveAspectRatio="none"></svg>
+<div class="lineup">
+<button class="iphone spare seven" data-phone="seven" aria-label="Try GenPod on iPhone 7"><span class="glass"><img src="classic.png" alt=""></span></button>
+<button class="iphone spare ten" data-phone="ten" aria-label="Try GenPod on iPhone X"><span class="glass"><img src="radio.png" alt=""></span></button>
+<div class="iphone current modern" role="group" aria-label="Interactive GenPod app on iPhone 15 Pro">
+<div class="sidekeys" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="device" id="unit">
+<div class="ios-status" aria-hidden="true">
+<span>9:41</span><i class="island"></i>
+<svg viewBox="0 0 66 14" fill="currentColor">
+<rect x="0" y="8" width="3" height="5" rx="1"/><rect x="4.5" y="6" width="3" height="7" rx="1"/><rect x="9" y="3" width="3" height="10" rx="1"/><rect x="13.5" y="1" width="3" height="12" rx="1"/>
+<path d="M21 5 Q29 -2 37 5 M24 8 Q29 3.5 34 8 M27 11 Q29 9 31 11" fill="none" stroke="currentColor" stroke-width="2.4"/>
+<rect x="42" y="1.5" width="21" height="11" rx="3" fill="none" stroke="currentColor" opacity=".6"/><rect x="43.6" y="3" width="17.7" height="8" rx="1.8"/><path d="M64 5q4 2 0 4Z"/>
+</svg></div><div class="home-line" aria-hidden="true"></div>
+<div class="screen" tabindex="0" role="group" aria-label="GenPod menu. Use up and down, Enter and Escape.">
+<div class="bar"><span id="indicator">Ⅱ</span><strong aria-live="polite" id="title">Now Playing</strong><span class="battery"></span></div>
+<div id="playing"><div class="song"><img src="harbour.jpg" alt="Sunset along the coast"><div><strong>Harbour Lights</strong>GenPod<br>First Play</div></div>
+<input type="range" min="0" max="20" value="0" step=".1" aria-label="Track position in seconds"><div class="clock"><span id="start">0:00</span><span id="end">-0:20</span></div></div>
+<div id="list" hidden></div>
+</div>
+<div class="wheel" aria-label="Player controls" role="group">
+<button id="menu">MENU</button><button id="prev" aria-label="Previous item"><svg viewBox="0 0 24 14"><path d="M1 1h3v12H1zM13 1v12L4 7zm10 0v12L13 7z"/></svg></button>
+<button id="select" aria-label="Select or play"></button>
+<button id="next" aria-label="Next item"><svg viewBox="0 0 24 14"><path d="M1 1h3v12H1zM13 1v12L4 7zm10 0v12L13 7z"/></svg></button>
+<button id="toggle" aria-label="Play or pause"><svg viewBox="0 0 24 14"><path d="M1 0v14l11-7zm13 0h3v14h-3zm6 0h3v14h-3z"/></svg></button>
+</div></div></div>
+</div>
+<div class="models" role="group" aria-label="Choose an iPhone for the demo">
+<button data-phone="seven" aria-pressed="false">iPhone 7</button>
+<button data-phone="ten" aria-pressed="false">iPhone X</button>
+<button data-phone="modern" aria-pressed="true">15 Pro</button>
+</div>
+<div class="trybar"><button id="home">Main menu</button><button id="zoom">Enlarge player</button></div>
+<p id="demoNote">Sample library · No sign-in needed</p>
+<audio preload="metadata" src="harbour.wav"></audio>
+</div></section>
+<section class="wrap customise"><div><h2>Make it yours.</h2><p>Try a different finish, wheel or generation on the player above.</p></div><div class="finishes" role="group" aria-label="Preview finish"><div class="palette"><div class="selection"><strong id="finish" aria-live="polite">Classic Silver</strong><button id="photo">Use my photo</button><input type="file" hidden id="file" accept="image/jpeg,image/png,image/webp,image/avif"></div>
+<div id="colours"></div></div><div class="options"><label class="ring">Wheel colour <select id="ring"></select></label><label class="ring">Generation <select id="era"></select></label></div><p id="photoNote" hidden>Only on this page. Pick a colour to remove your photo.</p></div></section>
+<section id="features"><div class="wrap"><div class="label">Inside GenPod</div><h2>One wheel. Your whole collection<em>.</em></h2>
+<div class="grid">
+<article><span class="disc"></span><h3>Music &amp; radio</h3><p>Browse Apple Music and your own library. Switch from a favourite album to a live station in a few clicks.</p><a class="more" href="music.html">Explore your sources</a></article>
+<article><span class="bars"></span><h3>Books, podcasts &amp; video</h3><p>Keep your chapter, follow a show or turn your phone sideways for video. Your own files and YouTube share the same menu.</p><a class="more" href="media.html">See what plays</a></article>
+<article><span class="swirl"></span><h3>Unlimited finishes</h3><p>Choose a layout from every classic generation. Put your own photo behind the wheel, then pick the colour and feel of the controls.</p><a class="more" href="design.html">Explore the designs</a></article>
+</div><a class="more" href="features.html">Browse all features</a></div></section>
+<section class="wrap spare-story"><div class="label">A second life for your iPhone</div><h2>Still got your old phone<em>?</em></h2><p>Pair it with a Bluetooth speaker for a kitchen radio. Fill it with albums for a distraction-free evening of listening. Or leave it on charge in Bedside mode with a sleep timer.</p><a href="guide.html">Set up a dedicated player</a></section>
+<section class="wrap" id="faq"><h2>FAQs<em>.</em></h2><div>
+<details><summary>How do I use the demo?</summary><p>Tap Music, Local Library and Songs to play a sample. Turn the wheel to move, press the centre to select and tap MENU to step back. Hold MENU for the main menu. You can also use the arrow keys, Enter and Escape. Music clips are local. Online services, books and stations are illustrated with sample menus.</p></details>
+<details><summary>Does it run on my old iPhone?</summary><p>GenPod is designed for iPhones running iOS 15 or later. Some features, including interactive widgets, require newer versions of iOS.</p></details>
+<details><summary>Can I use my own photo?</summary><p>Yes. In the iPhone app you can use a photo, change its framing and make the wheel translucent. You can also choose a custom colour or follow your phone’s light and dark settings.</p></details>
+<details><summary>What does it cost?</summary><p>The planned UK price is £2.99 as a one-off purchase. Your own files play without a subscription. Apple Music requires a separate subscription.</p></details>
+<details><summary>Can I listen offline?</summary><p>Yes, with compatible local files such as unprotected MP3, M4A and M4B files. Live radio and streaming services need an internet connection.</p></details>
+<details><summary>Can I connect Apple Music?</summary><p>Choose Apple Music under Music and select Connect. Access and available content depend on your account and region.</p></details>
+</div></section></main>
+<footer class="wrap"><a class="brand" href="#player"><img src="mark.svg" width="30" alt="">GenPod</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></footer>
+<dialog aria-labelledby="release"><button id="close" aria-label="Close">×</button><img src="mark.svg" width="46" alt=""><h2 id="release">GenPod for iPhone<em>.</em></h2><p>Coming soon to the App Store. Try the interactive player here with three sample tracks.</p><p>Planned UK price £2.99. Requires iOS 15 or later. Music subscriptions are separate.</p><button id="back">Back to the player</button></dialog>
+</html>
