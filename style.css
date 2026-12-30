@@ -471,3 +471,27 @@ header.wrap{position:relative;z-index:10}
 @media(max-width:850px){.widget-showcase{padding:42px 6%;gap:5%}}
 @media(max-width:700px){.widget-showcase{grid-template-columns:100%;gap:32px;margin-bottom:44px;padding:35px 7%}.widget-phone{width:min(94%,264px)}.widget-copy h2{font-size:clamp(32px,8vw,44px)}.widget-copy small{font-size:13px}.widget-link{display:block;margin:15px 0 0}}
 .widget-copy .label{justify-content:flex-start}
+
+.home-stream{margin:90px auto 60px;text-align:center;padding:65px 5%;border-radius:32px;background:radial-gradient(ellipse at 77% 55%,#d8f1ed,transparent 49%),radial-gradient(ellipse at 17% 55%,#fae5d9,transparent 48%),#f6f6f8}
+.home-stream .label{justify-content:center}
+.home-stream h2{margin:18px auto;font-size:clamp(34px,4.6vw,68px);letter-spacing:-.055em;line-height:1.04}
+.home-stream p{max-width:610px;font-size:clamp(17px,1.5vw,21px);margin:0 auto;line-height:1.4;text-wrap:balance}
+.stream-pair{display:grid;grid-template-columns:49% 15% 33%;align-items:end;gap:1.5%;margin:42px auto 32px}
+.stream-pair .hardware figcaption{background:none;margin:18px auto 0;display:flex;align-items:center;justify-content:center;gap:10px;font-size:17px;font-weight:600;padding:0;line-height:24px}
+.stream-pair figcaption span{font-size:14px;font-weight:400;color:#545459}
+.signal{align-self:center;color:#597675;transform:translateY(15%)}
+.signal svg{display:block;width:100%;overflow:visible}
+.signal circle{fill:#f95320}
+@media(prefers-reduced-motion:no-preference){.signal circle{animation:transfer 2.3s ease-in-out infinite}}
+@keyframes transfer{0%{opacity:0}15%,78%{opacity:1}100%{opacity:0;transform:translateX(127px)}}
+.home-stream small{display:block;margin:16px auto 0;color:#5a5a61;max-width:460px;line-height:1.45;font-size:14px;text-wrap:balance}
+@media(max-width:700px){
+.home-stream{padding:36px 5%;margin:42px auto}
+.home-stream h2{font-size:clamp(26px,6.5vw,40px)}
+.stream-pair{display:flex;flex-direction:column;align-items:center;gap:16px;margin:28px auto}
+.stream-pair .computer-frame{width:95%;max-width:370px}
+.stream-pair .tablet-frame{width:77%;max-width:300px}
+.signal{width:56px;height:56px;display:grid;align-items:center;transform:rotate(90deg)}
+.signal path{stroke-width:4}
+.stream-pair .hardware figcaption{margin-top:10px}
+}
