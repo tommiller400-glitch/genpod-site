@@ -448,3 +448,26 @@ header.wrap{position:relative;z-index:10}
 .computer-frame button{font-size:14px;line-height:1.2;padding:8px 18px;color:#212124;border-radius:40px}
 .computer-frame button[aria-pressed=true]{background:#fff;box-shadow:0 1px 4px #1112}
 @media(max-width:850px){.device-view .hardware{width:100%;max-width:460px}}
+
+/* Combined widget in a full Home Screen context. */
+.widget-showcase{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:6%;margin:0 auto 80px;padding:58px 8%;background:radial-gradient(ellipse at 84% 35%,#c1b0e7,transparent 52%),linear-gradient(115deg,#f6f5fb,#e2dafa);border-radius:32px;scroll-margin:20px}
+.widget-copy h2{font-size:clamp(36px,4.4vw,68px);line-height:1.02;letter-spacing:-.055em;margin:20px 0;text-wrap:balance}
+.widget-copy p{font-size:clamp(17px,1.4vw,21px);line-height:1.4;margin:0 0 26px;color:#484254}
+.widget-copy small{display:block;max-width:340px;font-size:14px;line-height:1.45;margin-top:20px;color:#59536b}
+.widget-link{margin-left:16px}
+.widget-phone{container-type:inline-size;position:relative;justify-self:center;width:min(100%,286px);aspect-ratio:0.475;border:7px solid #08090d;border-radius:17% / 8%;background:radial-gradient(ellipse at 86% 115%,#120c2f 28%,#493889 43%,transparent 43.3%),radial-gradient(ellipse at 3% 7%,#7564ae,#443770 48%,#9481cd 48.2%,#44346c 70%);box-shadow:0 0 0 1px #9896a0,0 0 0 3px #443d51,0 25px 40px -14px #23153d88;overflow:hidden;color:white;text-align:center}
+.widget-status{display:flex;justify-content:space-between;align-items:center;padding:0 8cqw 0 12cqw;height:14cqw;font-size:4cqw;font-weight:600}
+.widget-status i{position:absolute;left:35%;width:30%;height:8.4cqw;border-radius:8cqw;background:#040407}
+.widget-status i:after{content:"";position:absolute;right:2.4cqw;top:2.6cqw;width:3cqw;height:3cqw;border-radius:50%;background:radial-gradient(#253056,#090913)}
+.widget-status svg{width:18cqw}
+.widget-phone img{display:block;margin:4cqw auto 1.3cqw;width:87%;height:auto;border-radius:7cqw;box-shadow:0 1cqw 3cqw #0002}
+.widget-phone>span,.app-grid span{display:block;color:white;font-size:3cqw;line-height:1.2;text-shadow:0 1px 3px #14072677;font-weight:500;letter-spacing:0}
+.app-grid{display:grid;grid-template-columns:repeat(4,1fr);margin:5cqw 2cqw 0;row-gap:4.1cqw}
+.app-grid svg{display:block;margin:0 auto 1.3cqw;width:15.6cqw;border-radius:3.7cqw}
+.app-dock{position:absolute;bottom:2.8cqw;left:0;right:0;padding:3.7cqw 0;border-radius:8cqw;background:#fff3;backdrop-filter:blur(12px)}
+.app-dock span{font-size:0}
+.app-dock svg{margin-bottom:0}
+.widget-dots{position:absolute;bottom:33cqw;width:1.7cqw;height:1.7cqw;border-radius:50%;background:white;left:47%;box-shadow:4cqw 0 #fff6}
+@media(max-width:850px){.widget-showcase{padding:42px 6%;gap:5%}}
+@media(max-width:700px){.widget-showcase{grid-template-columns:100%;gap:32px;margin-bottom:44px;padding:35px 7%}.widget-phone{width:min(94%,264px)}.widget-copy h2{font-size:clamp(32px,8vw,44px)}.widget-copy small{font-size:13px}.widget-link{display:block;margin:15px 0 0}}
+.widget-copy .label{justify-content:flex-start}
