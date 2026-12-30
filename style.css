@@ -359,3 +359,19 @@ dialog::backdrop{background:#12121466;backdrop-filter:blur(8px)}
 @media(max-width:365px){
  .hero .actions .pill,.hero .actions a{padding:0 12px;font-size:14px}
 }
+
+/* The GenPod family */
+.family-link,.devices .more{display:inline-block;color:var(--blue);font-weight:500;margin-top:14px;font-size:16px;letter-spacing:-.02em}
+.family-link:hover,.devices .more:hover{text-decoration:underline}
+.devices{padding:50px 0 82px;text-align:center;scroll-margin-top:16px}
+.device-picks{display:flex;justify-content:center;gap:5px;flex-wrap:wrap;margin:30px auto}
+.device-picks button{padding:11px 19px;background:#f1f1f4;border-radius:30px;font-size:15px}
+.device-picks button[aria-pressed=true]{background:#1d1d1f;color:white}
+.device-view:not([hidden]){display:grid;grid-template-columns:54% 43%;gap:3%;align-items:center;background:linear-gradient(140deg,#f4f6fa,#f7f6f6);border-radius:30px;padding:46px 6% 46px 2%;text-align:left;min-height:390px}
+.device-art{width:100%;height:auto;filter:drop-shadow(0 15px 12px #14193120)}
+.device-view h3{font-size:clamp(30px,3.4vw,50px);line-height:1.05;margin:13px 0 17px}
+.device-view p{font-size:18px;letter-spacing:-.02em;line-height:1.45}
+.devices .device-note{font-size:13px;margin-top:16px}
+@media(max-width:1000px){header nav{gap:12px;font-size:12px}}
+@media(max-width:850px){header nav{display:none}.device-view:not([hidden]){grid-template-columns:1fr;gap:22px;padding:26px 6% 38px;text-align:center}.device-view .label{justify-content:center}.device-art{max-height:290px}.device-picks button{font-size:14px;padding:10px 12px}.device-view p{font-size:16px}.devices{padding:10px 0 52px}}
+@media(max-width:480px){.device-picks{max-width:260px}}

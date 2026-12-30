@@ -448,3 +448,11 @@ function jump(){
 }
 jump()
 window.addEventListener('hashchange',()=>{if(location.hash!=='#faq'&&location.hash!=='#features')jump()})
+
+const devicePicks = document.querySelectorAll('.device-picks button')
+for(const choice of devicePicks) choice.onclick=()=>{
+ for(const button of devicePicks){
+  button.setAttribute('aria-pressed',String(choice===button))
+  document.getElementById(button.getAttribute('aria-controls')).hidden=button!==choice
+ }
+}
