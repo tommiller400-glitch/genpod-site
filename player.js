@@ -32,9 +32,9 @@ function paint(i){
 }
 const unit=$('#unit'),screenView=unit.querySelector('.screen'),playing=$('#playing'), note=$('#demoNote')
 const clips=[
- ['Harbour Lights','GenPod','First Play','harbour'],
  ['Tideline','Bay Window','West Pier','tideline'],
- ['After Hours','Night Line','Last Train','after-hours']
+ ['After Hours','Night Line','Last Train','after-hours'],
+ ['Harbour Lights','GenPod','First Play','harbour']
 ]
 const eras=['GenPod','1st · Scroll Wheel','2nd · Touch Wheel','3rd · Touch Buttons','4th · Monochrome','4th · Photo','5th · Video','6th · Classic','7th · Classic']
 let current=0, stack=[], favourites=new Set(), saved=new Set(), followed=false, repeat=false, sensitivity=1, customURL=null
@@ -307,7 +307,7 @@ function startTrack(i){
  const strong=document.createElement('strong')
  strong.textContent=title
  titleBox.replaceChildren(strong,artist,document.createElement('br'),album)
- playing.querySelector('img').style.filter=['none','hue-rotate(130deg)','hue-rotate(260deg)'][i]
+ playing.querySelector('img').src=samples[i].querySelector('img').src
  openNow()
  play()
 }
@@ -407,6 +407,8 @@ function bluePreview() {
  face.style.setProperty('--keys',ink)
  face.append(livePhone.querySelector('.screen').cloneNode(true),wheel.cloneNode(true))
  face.querySelector('#list').remove()
+ face.querySelector('.song img').src='after-hours.svg'
+ face.querySelector('.song div').innerHTML='<strong>After Hours</strong>Night Line<br>Last Train'
  face.querySelector('input').outerHTML='<span class="track-line"></span>'
  for (const key of face.querySelectorAll('button')) {
   const mark=document.createElement('span')
@@ -462,20 +464,19 @@ for(const choice of devicePicks) choice.onclick=()=>{
 }
 
 $('.smallnav div').addEventListener('click',()=>$('.smallnav').open=false)
-const samples=clips.map(([title,artist],i)=>{
- const btn=document.createElement('button')
- btn.innerHTML='<i></i><span>'+title+'<small>'+artist+'</small></span><time>0:20</time>'
- btn.onclick=()=>i===current?toggle():startTrack(i)
- $('#samples').append(btn)
- return btn
-})
+const samples=Array.from(document.querySelectorAll('#samples button'))
+const scrub=$('#scrub')
+samples.forEach((btn,i)=>btn.onclick=()=>i===current?toggle():startTrack(i))
+scrub.oninput=()=>{audio.currentTime=Number(scrub.value);update();syncSamples()}
 function syncSamples(){
- $('.sleeve img').style.filter=playing.querySelector('img').style.filter
+ const t=audio.currentTime||0
+ scrub.value=t
+ $('#stamp').textContent='0:'+String(Math.floor(t)).padStart(2,'0')
  samples.forEach((btn,i)=>{
   const active=current===i&&!audio.paused
   btn.classList.toggle('active',active)
+  btn.classList.toggle('selected',current===i)
   btn.setAttribute('aria-label',(active?'Pause ':'Play ')+clips[i][0])
-  btn.style.setProperty('--elapsed',(current===i?audio.currentTime*5:0)+'%')
  })
 }
 for(const event of ['play','pause','timeupdate','ended','emptied'])audio.addEventListener(event,syncSamples)
