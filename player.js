@@ -440,6 +440,10 @@ $('#zoom').onclick=()=>enlarge(!$('.stage').classList.contains('enlarged'))
 $('#explore').onclick=e=>{e.preventDefault();home();enlarge(true)}
 function jump(){
  const key=location.hash.slice(1)
+ if(!Object.hasOwn(routes,key)&&key!=='search'){
+  if(!stack.length){home();openNow()}
+  return
+ }
  home()
  if(Object.hasOwn(routes,key)||key==='search'){
   if(key!=='home')openPage(key)
@@ -456,3 +460,23 @@ for(const choice of devicePicks) choice.onclick=()=>{
   document.getElementById(button.getAttribute('aria-controls')).hidden=button!==choice
  }
 }
+
+$('.smallnav div').addEventListener('click',()=>$('.smallnav').open=false)
+const samples=clips.map(([title,artist],i)=>{
+ const btn=document.createElement('button')
+ btn.innerHTML='<i></i><span>'+title+'<small>'+artist+'</small></span><time>0:20</time>'
+ btn.onclick=()=>i===current?toggle():startTrack(i)
+ $('#samples').append(btn)
+ return btn
+})
+function syncSamples(){
+ $('.sleeve img').style.filter=playing.querySelector('img').style.filter
+ samples.forEach((btn,i)=>{
+  const active=current===i&&!audio.paused
+  btn.classList.toggle('active',active)
+  btn.setAttribute('aria-label',(active?'Pause ':'Play ')+clips[i][0])
+  btn.style.setProperty('--elapsed',(current===i?audio.currentTime*5:0)+'%')
+ })
+}
+for(const event of ['play','pause','timeupdate','ended','emptied'])audio.addEventListener(event,syncSamples)
+syncSamples()

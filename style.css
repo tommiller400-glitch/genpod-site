@@ -375,3 +375,31 @@ dialog::backdrop{background:#12121466;backdrop-filter:blur(8px)}
 @media(max-width:1000px){header nav{gap:12px;font-size:12px}}
 @media(max-width:850px){header nav{display:none}.device-view:not([hidden]){grid-template-columns:1fr;gap:22px;padding:26px 6% 38px;text-align:center}.device-view .label{justify-content:center}.device-art{max-height:290px}.device-picks button{font-size:14px;padding:10px 12px}.device-view p{font-size:16px}.devices{padding:10px 0 52px}}
 @media(max-width:480px){.device-picks{max-width:260px}}
+
+.smallnav{display:none}
+.kitchen{display:block;width:100%;height:auto;border-radius:24px}
+.kitchen-story,.listening{display:grid;align-items:center;grid-template-columns:1.32fr 1fr;gap:6%;margin:80px auto}
+.kitchen-story h2,.listening h2{font-size:clamp(34px,3.5vw,58px);letter-spacing:-.048em;line-height:1.04;margin:0;text-wrap:balance}
+.kitchen-story p,.listening p{font-size:18px;line-height:1.45;margin:20px 0 26px}
+.listening{background:radial-gradient(ellipse at 16% 0,#994e3c,transparent 63%),#1c1825;color:white;border-radius:32px;grid-template-columns:1fr 1fr;padding:6%;gap:9%}
+.listening p{color:#eee2df}
+.sleeve{position:relative;width:81%;isolation:isolate}
+.sleeve img{display:block;width:100%;aspect-ratio:1;object-fit:cover;box-shadow:0 16px 28px #0006;border-radius:5px}
+.sleeve:before{content:"";position:absolute;inset:2% -23% 2% 27%;z-index:-1;background:repeating-radial-gradient(#0003 0 1px,transparent 1px 3px),conic-gradient(#131314,#494749,#0b0909,#393638,#131314);border-radius:50%;box-shadow:0 10px 24px #0005}
+#samples button{display:flex;align-items:center;text-align:left;gap:16px;width:100%;padding:14px 0;border-top:1px solid #ffffff40;background:linear-gradient(white,white) left top/var(--elapsed) 2px no-repeat;color:white;font-weight:500;font-size:18px}
+#samples small,#samples time{display:block;color:#e4d9dd;font-size:14px;font-weight:400;margin-top:3px}
+#samples time{margin-left:auto}
+#samples i{border-left:12px solid;border-block:8px solid transparent;width:12px}
+#samples .active i{border:0;border-inline:4px solid;height:16px}
+@media(max-width:850px){
+header.wrap{position:relative;z-index:10}
+.smallnav{display:block;border:none;order:2}
+.smallnav summary{font-size:14px;padding:9px 0;letter-spacing:0;list-style:none}
+.smallnav summary:after,details.smallnav[open] summary:after{content:none}
+.smallnav div{position:absolute;top:100%;right:0;background:white;color:#191919;width:min(260px,90vw);padding:12px 24px;box-shadow:0 12px 35px #0002;border-radius:18px}
+.smallnav a{display:block;padding:11px 0}
+.kitchen-story,.listening{grid-template-columns:100%;gap:28px;margin:46px auto}
+.listening{padding:36px 7%}
+.sleeve{width:60%;max-width:250px;margin-left:12%}
+.intro .kitchen{margin-top:24px}
+}
