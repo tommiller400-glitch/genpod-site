@@ -5,16 +5,29 @@
 <title>GenPod - Design</title>
 <meta name="description" content="GenPod for Mac is shown here in Copper. Choose from 31 finishes, mix a custom colour or use your own photo.">
 <link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="style.css?v=listening2">
+<link rel="stylesheet" href="style.css?v=hardware3">
 
 <header class="wrap"><a class="brand" href="index.html"><img src="mark.svg" alt="" width="36">GenPod</a>
 <nav><a href="index.html#devices">Devices</a><a href="music.html">Music &amp; radio</a><a href="media.html">Books &amp; video</a><a href="design.html">Design</a><a href="features.html">All features</a></nav><details class="smallnav"><summary>Menu</summary><div><a href="index.html#listen">Listen</a><a href="index.html#devices">Devices</a><a href="music.html">Music &amp; radio</a><a href="media.html">Books &amp; video</a><a href="design.html">Design</a><a href="features.html">All features</a><a href="guide.html">Listening guide</a><a href="support.html">Support</a></div></details>
 <a class="pill" href="index.html#home">Try GenPod</a></header>
-<main class="wrap inside"><section class="intro" id="mac"><div><div class="label">Design</div><h1>Make it yours<em>.</em></h1><p>GenPod for Mac is shown here in Copper. Choose from 31 finishes, mix a custom colour or use your own photo.</p><a href="index.html#appearance" class="pill">Try on iPhone</a></div><img class="palette mac" src="mac-finishes.jpg?v=listening2" alt="GenPod on Mac in Copper, showing After Hours, playback controls and the Up Next queue"></section><section class="detail" id="ipad"><div><h2>Lagoon on iPad</h2><p>Open Appearance and choose Lagoon to get this look. Your finish sits behind the album artwork, controls and queue.</p></div><img class="palette pad" src="ipad-finishes.jpg?v=listening2" alt="GenPod on iPad in Lagoon, playing Tideline with the Up Next queue alongside"></section><section class="detail"><h2>Your picture, your player</h2><div><p>Pick a picture from Photos or Files, adjust its framing and make the wheel translucent. Try Use my photo below the web player. Your picture stays in this browser tab.</p><a href="index.html#skins">Choose a finish</a></div></section>
+<main class="wrap inside"><section class="intro" id="mac"><div><div class="label">Design</div><h1>Make it yours<em>.</em></h1><p>GenPod for Mac is shown here in Copper. Choose from 31 finishes, mix a custom colour or use your own photo.</p><a href="index.html#appearance" class="pill">Try on iPhone</a></div><figure class="hardware computer-frame">
+ <div class="machine"><div class="frame-screen"><img class="palette mac" src="mac-finishes.jpg?v=listening2" alt="GenPod on Mac in Copper, showing After Hours, playback controls and the Up Next queue"></div><div class="foot"></div></div>
+ <figcaption role="group" aria-label="Mac preview"><button type="button" aria-pressed="true">iMac</button><button type="button" aria-pressed="false">MacBook</button></figcaption>
+</figure></section><section class="detail" id="ipad"><div><h2>Lagoon on iPad</h2><p>Open Appearance and choose Lagoon to get this look. Your finish sits behind the album artwork, controls and queue.</p></div><figure class="hardware tablet-frame"><div class="frame-screen"><img class="palette pad" src="ipad-finishes.jpg?v=listening2" alt="GenPod on iPad in Lagoon, playing Tideline with the Up Next queue alongside"></div></figure></section><section class="detail"><h2>Your picture, your player</h2><div><p>Pick a picture from Photos or Files, adjust its framing and make the wheel translucent. Try Use my photo below the web player. Your picture stays in this browser tab.</p><a href="index.html#skins">Choose a finish</a></div></section>
 <section class="detail"><h2>Pick a generation</h2><div><p>From the original scroll wheel to separate touch buttons, monochrome, Photo, Video and Classic layouts. Keep your favourite shell and change the way the controls feel.</p><a href="index.html#appearance">Customise the player</a></div></section>
 <section class="detail"><h2>A player after dark</h2><div><p>Set a day and night finish. Adjust LCD warmth, brightness and backlight glow. Choose a personalised startup logo or reduce effects.</p><a href="index.html#display">See display options</a></div></section>
 <section class="detail"><h2>Put the music in view</h2><div><p>Try Classic, Full Artwork or Minimal. Local playback can show a spectrum, twin VU meters or an oscilloscope. The ellipsis on Now Playing lets you choose which controls stay visible.</p><a href="index.html#display">See display options</a></div></section>
 <section class="detail"><h2>Set up your main menu</h2><div><p>Choose Original, Minimal, Music Library, Streaming or Spoken Word. Move frequently used shortcuts to the top. Pick the wheel sensitivity and switch on mechanical clicks, feedback and inertia.</p><a href="index.html#settings">Open settings</a></div></section>
 <section class="detail"><h2>Share what’s playing</h2><div><p>Make a post or story card with the current artwork and track details. You choose where it goes. Personal photo backgrounds are opt-in and audio stays out of the image.</p><a href="index.html#now">See Now Playing</a></div></section>
 <a href="features.html" class="pill">All features</a></main><footer class="wrap"><a class="brand" href="index.html"><img src="mark.svg" width="30" alt="">GenPod</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></footer>
+
+<script>
+for (const frame of document.querySelectorAll('.computer-frame')) {
+ const options = frame.querySelectorAll('button')
+ for (const option of options) option.addEventListener('click', () => {
+  frame.classList.toggle('laptop', option === options[1])
+  for (const button of options) button.setAttribute('aria-pressed', String(button === option))
+ })
+}
+</script>
 </html>
